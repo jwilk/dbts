@@ -65,7 +65,7 @@ def extract_maintainers(html):
 def extract_attachments(html):
     result = collections.defaultdict(list)
     for elem in html.xpath('//pre[@class="mime"]/a'):
-        [nextelem] = elem.xpath('parent::*/following-sibling::*[1]')
+        [nextelem] = elem.xpath('../following-sibling::*[1]')
         if nextelem.tag == 'pre' and nextelem.attrib['class'] == 'message':
             continue
         url = elem.get('href')
@@ -74,7 +74,7 @@ def extract_attachments(html):
         query = urllib.parse.parse_qs(query)
         [msg] = query['msg']
         msg = int(msg)
-        tp = elem.xpath('./parent::*/text()')[-1]
+        tp = elem.xpath('../text()')[-1]
         tp = tp.strip('() ]')
         name = elem.text
         if re.match('^Message part [0-9]+$', name):
